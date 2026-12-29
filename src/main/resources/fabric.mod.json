@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "scp106",
+  "version": "1.0.0",
+  "name": "SCP-106",
+  "description": "SCP-106, the Old Man, and his pocket dimension.",
+  "license": "CC-BY-SA-3.0",
+  "icon": "assets/scp106/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["ru.scp106.Scp106Mod"],
+    "client": ["ru.scp106.client.Scp106Client"]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "1.21.4",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

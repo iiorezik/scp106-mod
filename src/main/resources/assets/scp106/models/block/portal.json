@@ -1,0 +1,2 @@
+{"ambientocclusion":false,"textures":{"t":"scp106:block/portal","particle":"scp106:block/portal"},
+ "elements":[{"from":[-4,0.2,-4],"to":[20,0.2,20],"faces":{"up":{"uv":[0,0,16,16],"texture":"#t"}}}]}
