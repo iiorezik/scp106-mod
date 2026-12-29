@@ -9,13 +9,14 @@ public final class Mesh {
     public static final int IDLE = 0;
     public static final int RISE = 1;
     public static final int WALK = 2;
+    public static final int SINK = 3;
 
     public final int vertexCount;
     public final float[] data;      // x y z nx ny nz u v
     public final int[] bones;       // по 4 на вершину
     public final float[] weights;   // по 4 на вершину
     public final int[] triangles;
-    public final float[][][] anims = new float[3][][]; // [анимация][кадр][кости * 12]
+    public final float[][][] anims = new float[4][][]; // [анимация][кадр][кости * 12]
 
     private static Mesh instance;
 
@@ -55,7 +56,7 @@ public final class Mesh {
         for (int i = 0; i < triangles.length; i++) {
             triangles[i] = in.readInt();
         }
-        for (int a = 0; a < 3; a++) {
+        for (int a = 0; a < 4; a++) {
             int frames = in.readInt();
             anims[a] = new float[frames][boneCount * 12];
             for (float[] frame : anims[a]) {

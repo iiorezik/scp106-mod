@@ -15,9 +15,7 @@ import ru.scp106.Scp106Mod;
 
 public class Scp106Renderer extends EntityRenderer<Scp106Entity, Scp106RenderState> {
     private static final Identifier SKIN = Scp106Mod.id("textures/entity/scp106.png");
-    private static final Identifier EYES = Scp106Mod.id("textures/entity/scp106_eyes.png");
     private static final Identifier PORTAL = Scp106Mod.id("textures/entity/portal.png");
-    private static final int FULL_BRIGHT = 0xF000F0;
 
     private float[] posed;
 
@@ -57,8 +55,8 @@ public class Scp106Renderer extends EntityRenderer<Scp106Entity, Scp106RenderSta
             portal = Math.min(1.0F, Math.min(progress * 6.0F, (1.0F - progress) * 6.0F));
         } else if (state.state == Scp106Entity.SINKING) {
             float progress = Math.min(1.0F, state.stateAge / Scp106Entity.SINK_TICKS);
-            anim = Mesh.RISE;
-            frame = (1.0F - progress) * (mesh.anims[anim].length - 1);
+            anim = Mesh.SINK;
+            frame = progress * (mesh.anims[anim].length - 1);
             portal = Math.min(1.0F, progress * 6.0F);
         } else {
             anim = state.moving ? Mesh.WALK : Mesh.IDLE;
@@ -72,7 +70,6 @@ public class Scp106Renderer extends EntityRenderer<Scp106Entity, Scp106RenderSta
         }
         matrices.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(-state.yaw));
         drawMesh(mesh, matrices, consumers.getBuffer(RenderLayer.getEntityCutoutNoCull(SKIN)), light);
-        drawMesh(mesh, matrices, consumers.getBuffer(RenderLayer.getEyes(EYES)), FULL_BRIGHT);
         matrices.pop();
         super.render(state, matrices, consumers, light);
     }

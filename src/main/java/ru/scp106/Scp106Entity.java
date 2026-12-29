@@ -26,7 +26,7 @@ public class Scp106Entity extends PathAwareEntity {
     public static final int HUNTING = 1;
     public static final int SINKING = 2;
     public static final int EMERGE_TICKS = 80;
-    public static final int SINK_TICKS = 40;
+    public static final int SINK_TICKS = 28;
 
     public enum Mode { HUNTER, FINALE, ILLUSION }
 
